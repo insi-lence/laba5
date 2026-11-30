@@ -19,6 +19,13 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Check Dockerfile
+        run: |
+          pwd
+          ls -la
+          find . -name Dockerfile
+          test -f ./Dockerfile
+
       - name: Build and Push
         uses: docker/build-push-action@v6
         with:
